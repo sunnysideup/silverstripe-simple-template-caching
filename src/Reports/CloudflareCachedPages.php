@@ -4,7 +4,6 @@ namespace Sunnysideup\SimpleTemplateCaching\Reports;
 
 use Page;
 use SilverStripe\ORM\DataList;
-use SilverStripe\Reports\Report;
 use SilverStripe\SiteConfig\SiteConfig;
 
 class CloudflareCachedPages extends BaseCachedReport
@@ -18,9 +17,8 @@ class CloudflareCachedPages extends BaseCachedReport
     {
         if ($sc->CloudflareCacheDurationInSeconds > 0) {
             return Page::get()->filter(['NeverCachePublicly' => false]);
-        } else {
-            return Page::get()
-                ->filter(['CloudflareCacheDurationInSeconds:GreaterThan' => 0, 'NeverCachePublicly' => false]);
         }
+        return Page::get()
+            ->filter(['CloudflareCacheDurationInSeconds:GreaterThan' => 0, 'NeverCachePublicly' => false]);
     }
 }

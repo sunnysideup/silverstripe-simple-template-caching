@@ -4,7 +4,6 @@ namespace Sunnysideup\SimpleTemplateCaching\Reports;
 
 use Page;
 use SilverStripe\ORM\DataList;
-use SilverStripe\Reports\Report;
 use SilverStripe\SiteConfig\SiteConfig;
 
 class IndividuallyCachedPages extends BaseCachedReport

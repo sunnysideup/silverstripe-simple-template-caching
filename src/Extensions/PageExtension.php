@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\SimpleTemplateCaching\Extensions;
 
+use RuntimeException;
 use SilverStripe\Control\Director;
 use SilverStripe\Core\Extension;
 use SilverStripe\Forms\CheckboxField;
@@ -134,10 +135,10 @@ class PageExtension extends Extension
         // set deprecated methods to error, but not in live!
         if (! Director::isLive()) {
             if ($owner->hasMethod('updateCacheControl')) {
-                user_error('The updateCacheControl has been deprecated', E_USER_ERROR);
+                throw new RuntimeException('The updateCacheControl has been deprecated');
             }
             if ($owner->hasMethod('canCachePage')) {
-                user_error('Please add the canCachePage method to your controller, not your page.', E_USER_ERROR);
+                throw new RuntimeException('Please add the canCachePage method to your controller, not your page.');
             }
         }
 

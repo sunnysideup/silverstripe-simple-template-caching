@@ -4,7 +4,6 @@ namespace Sunnysideup\SimpleTemplateCaching\Reports;
 
 use Page;
 use SilverStripe\ORM\DataList;
-use SilverStripe\Reports\Report;
 use SilverStripe\SiteConfig\SiteConfig;
 
 class NeverCachedPages extends BaseCachedReport
@@ -18,9 +17,8 @@ class NeverCachedPages extends BaseCachedReport
     {
         if ($sc->PublicCacheDurationInSeconds > 0) {
             return Page::get()->filter(['NeverCachePublicly' => true]);
-        } else {
-            return Page::get()
-                ->filterAny(['PublicCacheDurationInSeconds' => 0, 'NeverCachePublicly' => true]);
         }
+        return Page::get()
+            ->filterAny(['PublicCacheDurationInSeconds' => 0, 'NeverCachePublicly' => true]);
     }
 }

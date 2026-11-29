@@ -60,7 +60,7 @@ class ControllerExtension extends Extension
 
         $action = strtolower((string) $request->param('Action'));
         if ($action !== '' && $action !== '0' && $this->controllerHas($controller, 'cacheControlExcludedActions')) {
-            $excludeActions = array_map('strtolower', (array) $controller->cacheControlExcludedActions());
+            $excludeActions = array_map(strtolower(...), (array) $controller->cacheControlExcludedActions());
             if (in_array($action, $excludeActions, true)) {
                 return $this->returnNoCache();
             }

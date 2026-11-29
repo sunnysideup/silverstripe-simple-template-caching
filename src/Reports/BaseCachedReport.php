@@ -31,9 +31,8 @@ abstract class BaseCachedReport extends Report
         $sc = FasterSiteConfig::current_site_config();
         if (! $sc->HasCaching) {
             return Page::get()->filter(['ID' => 0]);
-        } else {
-            return $this->extraSourceRecords($sc, $params);
         }
+        return $this->extraSourceRecords($sc, $params);
     }
 
     public function columns()
@@ -51,9 +50,7 @@ abstract class BaseCachedReport extends Report
             // ],
             'ShowInSearch' => [
                 'title' => 'Edit Cache Settings',
-                'formatting' => function ($value, $item) {
-                    return '<a href="' . $item->EditCacheSettingsLink() . '" target="_blank">Edit Settings</a>';
-                },
+                'formatting' => fn($value, $item) => '<a href="' . $item->EditCacheSettingsLink() . '" target="_blank">Edit Settings</a>',
             ],
         ];
     }

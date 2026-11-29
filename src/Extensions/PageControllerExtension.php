@@ -231,9 +231,7 @@ class PageControllerExtension extends Extension
 
     protected function cacheKeyAnyDataObjectChanges(): string
     {
-        if (null === self::$_cache_key_any_data_object_changes) {
-            self::$_cache_key_any_data_object_changes = SimpleTemplateCachingSiteConfigExtension::site_cache_key();
-        }
+        self::$_cache_key_any_data_object_changes ??= SimpleTemplateCachingSiteConfigExtension::site_cache_key();
 
         return self::$_cache_key_any_data_object_changes;
     }
@@ -259,7 +257,7 @@ class PageControllerExtension extends Extension
         $maxLength = max(1, (int) Config::inst()->get(self::class, 'cache_relevant_query_var_max_length'));
         $vars = $this->normaliseQueryVars($vars, $maxLength);
 
-        $query = $vars ? '?' . http_build_query($vars) : '';
+        $query = $vars !== [] ? '?' . http_build_query($vars) : '';
 
         return md5($path . $query);
     }

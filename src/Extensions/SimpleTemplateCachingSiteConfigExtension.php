@@ -33,7 +33,7 @@ use Sunnysideup\SimpleTemplateCaching\Model\ObjectsUpdated;
  */
 class SimpleTemplateCachingSiteConfigExtension extends Extension
 {
-    private const MAX_OBJECTS_UPDATED = 1000;
+    private const int MAX_OBJECTS_UPDATED = 1000;
 
     private static $db = [
         'HasCaching' => 'Boolean(1)',
@@ -192,8 +192,8 @@ class SimpleTemplateCachingSiteConfigExtension extends Extension
             } else {
                 DB::query('TRUNCATE "ObjectsUpdated";');
             }
-        } catch (Exception $e) {
-            if (isset($obj) && $obj && $obj->ID) {
+        } catch (Exception) {
+            if (isset($obj) && $obj instanceof SiteConfig && $obj->ID) {
                 DB::query('
                     UPDATE "SiteConfig"
                     SET

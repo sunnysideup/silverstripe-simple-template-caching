@@ -10,7 +10,6 @@ use SilverStripe\Core\Injector\Injector;
 use SilverStripe\ORM\DB;
 use SilverStripe\Security\Security;
 use Sunnysideup\SimpleTemplateCaching\Api\FasterSiteConfig;
-use Exception;
 use Throwable;
 
 class SetResourceCachingInHtaccess implements Flushable
