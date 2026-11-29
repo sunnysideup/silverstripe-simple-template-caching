@@ -22,13 +22,13 @@ class SetResourceCachingInHtaccess implements Flushable
             register_shutdown_function(function () {
                 try {
                     Injector::inst()->get(self::class)->updateHtaccess(true);
-                } catch (Throwable $e) {
+                } catch (Throwable $throwable) {
                     DB::alteration_message(
                         sprintf(
                             'Error updating .htaccess: %s (in %s:%d)',
-                            $e->getMessage(),
-                            $e->getFile(),
-                            $e->getLine()
+                            $throwable->getMessage(),
+                            $throwable->getFile(),
+                            $throwable->getLine()
                         ),
                         'deleted'
                     );

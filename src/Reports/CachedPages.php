@@ -20,9 +20,8 @@ class CachedPages extends BaseCachedReport
     {
         if ($sc->PublicCacheDurationInSeconds > 0) {
             return Page::get()->filter(['NeverCachePublicly' => false]);
-        } else {
-            return Page::get()
-                ->filter(['PublicCacheDurationInSeconds:GreaterThan' => 0, 'NeverCachePublicly' => false]);
         }
+        return Page::get()
+            ->filter(['PublicCacheDurationInSeconds:GreaterThan' => 0, 'NeverCachePublicly' => false]);
     }
 }

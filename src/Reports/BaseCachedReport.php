@@ -32,9 +32,8 @@ abstract class BaseCachedReport extends Report
         $sc = FasterSiteConfig::current_site_config();
         if (! $sc->HasCaching) {
             return Page::get()->filter(['ID' => 0]);
-        } else {
-            return $this->extraSourceRecords($sc, $params);
         }
+        return $this->extraSourceRecords($sc, $params);
     }
 
     #[Override]

@@ -118,7 +118,7 @@ class DataObjectExtension extends Extension
 
         $included = (array) Config::inst()->get(self::class, 'included_classes_for_caching');
 
-        if (!empty($included)) {
+        if ($included !== []) {
             return self::$canUpdateCache[$className] = $this->matchesAny($className, $included);
         }
 
@@ -129,12 +129,6 @@ class DataObjectExtension extends Extension
 
     private function matchesAny(string $className, array $classes): bool
     {
-        foreach ($classes as $class) {
-            if (ClassInfo::exists($className) && is_a($className, $class, true)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($classes, fn($class) => ClassInfo::exists($className) && is_a($className, $class, true));
     }
 }

@@ -3,7 +3,6 @@
 namespace Sunnysideup\SimpleTemplateCaching\Extensions;
 
 use Exception;
-use Override;
 use Page;
 use SilverStripe\Core\Extension;
 use SilverStripe\Core\Injector\Injector;
@@ -195,7 +194,7 @@ class SimpleTemplateCachingSiteConfigExtension extends Extension
                 DB::query('TRUNCATE "ObjectsUpdated";');
             }
         } catch (Exception) {
-            if (isset($obj) && $obj && $obj->ID) {
+            if (isset($obj) && $obj instanceof SiteConfig && $obj->ID) {
                 DB::query('
                     UPDATE "SiteConfig"
                     SET

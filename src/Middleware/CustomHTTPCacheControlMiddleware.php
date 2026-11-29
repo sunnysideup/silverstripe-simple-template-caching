@@ -2,6 +2,7 @@
 
 namespace Sunnysideup\SimpleTemplateCaching\Middleware;
 
+use Throwable;
 use Override;
 use SilverStripe\Control\HTTPRequest;
 use SilverStripe\Control\HTTPResponse;
@@ -75,7 +76,7 @@ class CustomHTTPCacheControlMiddleware extends HTTPCacheControlMiddleware
         try {
             // NB: we only look at a token that already exists. We never create one here (creating a token starts a session).
             $token = $request->getSession()->get(SecurityToken::inst()->getName());
-        } catch (\Throwable) {
+        } catch (Throwable) {
             return false;
         }
 

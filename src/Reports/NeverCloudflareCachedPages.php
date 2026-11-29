@@ -20,9 +20,8 @@ class NeverCloudflareCachedPages extends BaseCachedReport
     {
         if ($sc->CloudflareCacheDurationInSeconds > 0) {
             return Page::get()->filter(['NeverCachePublicly' => true]);
-        } else {
-            return Page::get()
-                ->filterAny(['CloudflareCacheDurationInSeconds' => 0, 'NeverCachePublicly' => true]);
         }
+        return Page::get()
+            ->filterAny(['CloudflareCacheDurationInSeconds' => 0, 'NeverCachePublicly' => true]);
     }
 }
