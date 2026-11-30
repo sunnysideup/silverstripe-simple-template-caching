@@ -16,7 +16,6 @@ class CustomHTTPCacheControlMiddleware extends HTTPCacheControlMiddleware
 
     /**
      * Cloudflare-CDN-Cache-Control max-age in seconds.
-     * @var int
      */
     protected int $cloudflareCacheControlMaxAge = 0;
 
@@ -32,8 +31,6 @@ class CustomHTTPCacheControlMiddleware extends HTTPCacheControlMiddleware
 
     /**
      * Set the Cloudflare-CDN-Cache-Control max-age in seconds.
-     * @param int $seconds
-     * @return CustomHTTPCacheControlMiddleware
      */
     public function setCloudflareCacheControlMaxAge(int $seconds): self
     {

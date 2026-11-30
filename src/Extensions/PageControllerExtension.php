@@ -24,14 +24,8 @@ class PageControllerExtension extends Extension
      */
     private static bool $unique_cache_for_each_member_group_combo = false;
 
-    /**
-     * @var null|string
-     */
     protected static ?string $_cache_key_any_data_object_changes = null;
 
-    /**
-     * @var bool
-     */
     protected static ?bool $_can_cache_content = null;
 
     protected static string $_can_cache_content_string = '';
@@ -158,7 +152,7 @@ class PageControllerExtension extends Extension
             }
 
             // crucial
-            self::$_can_cache_content = (bool) $canCache;
+            self::$_can_cache_content = $canCache;
         }
         return self::$_can_cache_content;
     }
