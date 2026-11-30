@@ -1,36 +1,35 @@
 {
-    "name": "sunnysideup/simple-template-caching",
-    "description": "Basic functions for caching content in your SS templates.",
-    "authors": [
-        {
-            "name": "Nicolaas Francken",
-            "email": "modules@sunnysideup.co.nz",
-            "role": "lead developer"
-        },
-        {
-            "name": "LABCAT",
-            "homepage": "https://github.com/LABCAT/"
-        }
-    ],
-    "keywords": [
-        "silverstripe",
-        "cache",
-        "content"
-    ],
-    "type": "silverstripe-vendormodule",
-    "license": "BSD-3-Clause",
-    "require": {
-        "php": "^8.3",
-        "silverstripe/framework": "^6",
-        "silverstripe/cms": "^6",
-        "silverstripe/siteconfig": "^6",
-        "silverstripe/versioned": "^3"
+  "name": "sunnysideup/simple-template-caching",
+  "description": "Basic functions for caching content in your SS templates.",
+  "authors": [
+    {
+      "name": "Nicolaas Francken",
+      "email": "modules@sunnysideup.co.nz",
+      "role": "lead developer"
     },
-    "autoload": {
-        "psr-4": {
-            "Sunnysideup\\SimpleTemplateCaching\\": "src/"
-        }
-    },
-    "minimum-stability": "dev",
-    "prefer-stable": true
+    {
+      "name": "LABCAT",
+      "homepage": "https://github.com/LABCAT/"
+    }
+  ],
+  "keywords": [
+    "silverstripe",
+    "cache",
+    "content"
+  ],
+  "type": "silverstripe-vendormodule",
+  "license": "BSD-3-Clause",
+  "require": {
+    "silverstripe/framework": "^6.3.10",
+    "silverstripe/cms": "^6",
+    "silverstripe/siteconfig": "^6",
+    "silverstripe/versioned": "^3"
+  },
+  "autoload": {
+    "psr-4": {
+      "Sunnysideup\\SimpleTemplateCaching\\": "src/"
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true
 }
