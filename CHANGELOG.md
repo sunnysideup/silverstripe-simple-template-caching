@@ -1,5 +1,29 @@
 # Changelog
 
+## [Unreleased] — from befd017 to 875a01d (2026-12-14)
+
+### Added
+- Cache safety checks for query strings: `hasCacheSafeQueryVars()` on the page controller extension, with new config `cache_safe_query_var_pattern`, `cache_safe_query_var_patterns` (per-parameter, `start` limited to digits by default) and `cache_safe_query_var_max_count` (default 6). Requests that fail are not cached.
+- Scaffold config on `PageExtension` so the cache fields only show in the settings tab.
+- Documentation: README now includes the former INDEX.md as a TL;DR, plus a branch comparison document of breaking changes.
+
+### Changed
+- Upgraded to Silverstripe 6 (requires framework ^6.3.10, cms ^6, siteconfig ^6, versioned ^3). Silverstripe 4/5 are no longer supported by this release.
+- Query-string caching now includes all parameters unless `cache_relevant_query_vars` is defined; long values are shortened with a hash of the full value so different values never share a cache entry.
+- Caching works with any DataObject as the controller's data record, not only pages.
+- Deprecated-method checks in non-live mode now throw a `RuntimeException`.
+- `.htaccess` update on dev/build is deferred to the end of the script.
+- `ObjectsUpdated` is always excluded from cache-update triggers to avoid loops.
+- Code tidy-ups: strict types, typed constants, linting.
+
+### Removed
+- `docs/en/INDEX.md` (merged into README.md).
+
+### Notes
+- Uses `array_any()`, which needs PHP 8.4; no PHP constraint is declared in composer.json.
+- Pages with search/filter parameters may stop being cached under the stricter defaults; adjust the config patterns if needed.
+- After upgrading, run dev/build with flush.
+
 ## [Unreleased] — from 8520639 to befd017 (2026-11-29)
 
 ### Added
