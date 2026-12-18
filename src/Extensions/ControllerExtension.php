@@ -104,6 +104,14 @@ class ControllerExtension extends Extension
             return $this->returnNoCache();
         }
 
+        // The controller can cap the cache time, e.g. when content switches on or off at a scheduled time.
+        if ($this->controllerHas($controller, 'cacheControlMaxSeconds')) {
+            $maxSeconds = $controller->cacheControlMaxSeconds();
+            if (null !== $maxSeconds) {
+                $cacheTime = max(1, min($cacheTime, (int) $maxSeconds));
+            }
+        }
+
         /** @var CustomHTTPCacheControlMiddleware $middleware */
         $middleware = HTTPCacheControlMiddleware::singleton()
             ->privateCache(true)
@@ -112,6 +120,9 @@ class ControllerExtension extends Extension
 
         $cloudflareCacheTime = (int) $dataRecord->CloudflareCachedEntirelyDuration();
         if ($cloudflareCacheTime > 0) {
+            if (isset($maxSeconds)) {
+                $cloudflareCacheTime = max(1, min($cloudflareCacheTime, (int) $maxSeconds));
+            }
             $middleware->setCloudflareCacheControlMaxAge($cloudflareCacheTime);
         }
 

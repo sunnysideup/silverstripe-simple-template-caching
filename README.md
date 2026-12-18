@@ -181,6 +181,18 @@ function cacheControlCanCacheGetVars(array $getVars) : bool
 }
 ```
 
+#### To cap how long a page can be cached
+Use this when content switches on or off at a scheduled time (e.g. a banner),
+so the browser and Cloudflare cache never outlive the switch-over.
+It can only shorten the cache time, never lengthen it.
+```php
+function cacheControlMaxSeconds() : ?int
+{
+    // e.g. seconds until the next scheduled change, or null for no cap
+    return 3600;
+}
+```
+
 ### Note for Cloudflare
 
 It is possible to set the different cache times between a browser and Cloudflare.
