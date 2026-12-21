@@ -143,7 +143,15 @@ Sunnysideup\SimpleTemplateCaching\Extensions\DataObjectExtension:
 
 #### exclude pages from being cached
 
-Add the following to your Page (or Home Page or whatever) *Controller*:
+Editors can switch caching off for a single page in the CMS (Settings > Cache). There are two tiers:
+
+1. **Turn off template caching for this page** (`NoCachingAtAll`): the header, menu, content and footer are not cached on the server.
+   Not recommended: it makes the page slower.
+2. **Do not cache this page at all** (`NeverCachePublicly`): includes tier 1, and the page is also not cached by browsers or the CDN.
+   Only shown when pages can be cached publicly for more than 0 seconds (whole page caching is allowed and a cache time is set
+   for the page or the site). Use it for pages with a form or personal content.
+
+In code, add the following to your Page (or Home Page or whatever) *Controller*:
 
 ```php
 function canCachePage() : bool
@@ -151,6 +159,8 @@ function canCachePage() : bool
      return false;
 }
 ```
+
+This switches off both whole page caching and the cached template parts for that controller.
 
 To add a specific key for template caching, you can use:
 

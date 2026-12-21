@@ -7,6 +7,11 @@
 - Scaffold config on `PageExtension` so the cache fields only show in the settings tab.
 - Documentation: README now includes the former INDEX.md as a TL;DR, plus a branch comparison document of breaking changes.
 
+### Fixed
+- The `NoCachingAtAll` checkbox ("Turn off template caching for this page") did nothing. It now switches off the cached template parts. Pages where editors ticked it earlier will start to behave as the checkbox says.
+- `NeverCachePublicly` ("Do not cache this page at all") now also switches off the cached template parts (header, menu, footer), not only the main content.
+- Clearer titles and descriptions for the two "do not cache" checkboxes on pages. The second checkbox is only shown when the page can be cached publicly for more than 0 seconds, or when it is already ticked. New method `PageCanBeCachedPublicly()` on `PageExtension`.
+
 ### Changed
 - Upgraded to Silverstripe 6 (requires framework ^6.3.10, cms ^6, siteconfig ^6, versioned ^3). Silverstripe 4/5 are no longer supported by this release.
 - Query-string caching now includes all parameters unless `cache_relevant_query_vars` is defined; long values are shortened with a hash of the full value so different values never share a cache entry.

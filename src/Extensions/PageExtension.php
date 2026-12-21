@@ -44,22 +44,38 @@ class PageExtension extends Extension
     public function updateSettingsFields(FieldList $fields)
     {
         $owner = $this->getOwner();
+        // Tier 1: template caching only
         $fields->addFieldsToTab(
             'Root.Cache',
             [
                 CheckboxField::create(
                     'NoCachingAtAll',
-                    'No caching at all.
-                    This remove partial template caching. This is not recommended as it can cause performance issues and it is not needed in most cases. '
-                ),
-                CheckboxField::create(
-                    'NeverCachePublicly',
-                    'Never cache this page.
-                    This should be checked if this page can show different information for different users or different situations
-                    or if it contains forms (some search forms may be exempted).'
+                    'Turn off template caching for this page'
+                )->setDescription(
+                    'The header, menu, content and footer of this page are not cached on our server.<br />
+                    Not recommended: the page will load more slowly and this is not needed for most pages.'
                 ),
             ]
         );
+
+        // Tier 2: includes tier 1. Only relevant when this page can be cached publicly (browser / CDN) for more than 0 seconds
+        if ($owner->PageCanBeCachedPublicly() || (bool) $owner->NeverCachePublicly) {
+            $fields->addFieldsToTab(
+                'Root.Cache',
+                [
+                    CheckboxField::create(
+                        'NeverCachePublicly',
+                        'Do not cache this page at all (template cache, browser and CDN)'
+                    )->setDescription(
+                        'Pages on this site are cached for visitors for more than 0 seconds. Tick this to exclude this page completely,
+                        e.g. when it can look different for different visitors or contains a form.<br />
+                        This includes the option above.<br />
+                        Some search forms can be exempt from this.'
+                    ),
+                ]
+            );
+        }
+
         if (! (bool) $owner->NeverCachePublicly) {
             $fields->addFieldsToTab(
                 'Root.Cache',
@@ -132,6 +148,22 @@ class PageExtension extends Extension
         }
 
         return $fields;
+    }
+
+    /**
+     * Would this page be cached for visitors (browser / CDN) if it were not excluded?
+     * Used to decide whether the "exclude from public caching" option is worth showing.
+     */
+    public function PageCanBeCachedPublicly(): bool
+    {
+        $owner = $this->getOwner();
+        $sc = FasterSiteConfig::current_site_config();
+        if (! $sc->HasCaching) {
+            return false;
+        }
+
+        return $owner->PageCanBeCachedEntirelyDuration() > 0
+            || $owner->CloudflareCachedEntirelyDuration() > 0;
     }
 
     public function PageCanBeCachedEntirely(): bool

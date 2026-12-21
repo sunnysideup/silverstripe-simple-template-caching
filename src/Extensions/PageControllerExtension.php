@@ -119,6 +119,11 @@ class PageControllerExtension extends Extension
             // set basics
             self::$_can_cache_content_string = $this->cacheSafeDomainId();
 
+            // the editor has switched off template caching, or all caching, for this page
+            if ($owner->NoCachingAtAll || $owner->NeverCachePublicly) {
+                $canCache = false;
+            }
+
             // override
             if ($owner->hasMethod('canCachePage')) {
                 if (!$owner->canCachePage()) {
